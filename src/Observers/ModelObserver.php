@@ -20,6 +20,7 @@ class ModelObserver
             ->where(function (Builder $query) use ($module, $model): void {
                 $query->where('model', '=', $module);
                 $query->orWhere('model', '=', class_basename($model));
+                $query->orWhere('model', '=', $model::class);
             })->get();
         /*
          * Send to Job Process
@@ -37,6 +38,7 @@ class ModelObserver
             ->where(function (Builder $query) use ($module, $model): void {
                 $query->where('model', '=', $module);
                 $query->orWhere('model', '=', class_basename($model));
+                $query->orWhere('model', '=', $model::class);
             })->get();
         /*
          * Send to Job Process
@@ -54,6 +56,7 @@ class ModelObserver
             ->where(function (Builder $query) use ($module, $model): void {
                 $query->where('model', '=', $module);
                 $query->orWhere('model', '=', class_basename($model));
+                $query->orWhere('model', '=', $model::class);
             })->get();
         /*
          * Send to Job Process
@@ -71,6 +74,7 @@ class ModelObserver
             ->where(function (Builder $query) use ($module, $model): void {
                 $query->where('model', '=', $module);
                 $query->orWhere('model', '=', class_basename($model));
+                $query->orWhere('model', '=', $model::class);
             })->get();
         /*
          * Send to Job Process
@@ -85,6 +89,7 @@ class ModelObserver
             ->where(function (Builder $query) use ($module, $model): void {
                 $query->where('model', '=', $module);
                 $query->orWhere('model', '=', class_basename($model));
+                $query->orWhere('model', '=', $model::class);
             })->get();
 
         (new HookJobProcess($search, $model, 'forceDeleted', $module))->send();

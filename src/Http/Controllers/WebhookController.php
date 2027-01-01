@@ -17,7 +17,7 @@ class WebhookController extends BaseController
         $validated = $request->validate([
             'name' => ['required', 'string'],
             'description' => ['required', 'string'],
-            'url' => ['required', 'string'],
+            'url' => ['required', 'url', 'url:http,https'],
             'method' => ['required', 'string', 'in:get,post'],
             'model' => ['required', 'string'],
             'header' => $this->headerRules(),
@@ -64,7 +64,7 @@ class WebhookController extends BaseController
         $validated = $request->validate([
             'name' => ['sometimes', 'required', 'string'],
             'description' => ['sometimes', 'required', 'string'],
-            'url' => ['sometimes', 'required', 'string'],
+            'url' => ['sometimes', 'required', 'url:http,https'],
             'method' => ['sometimes', 'required', 'string', 'in:get,post'],
             'model' => ['sometimes', 'required', 'string'],
             'header' => $this->headerRules(),
