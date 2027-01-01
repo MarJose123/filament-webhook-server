@@ -2,7 +2,28 @@
 
 declare(strict_types=1);
 
+use Rector\CodeQuality\Rector\NullsafeMethodCall\CleanupUnneededNullsafeOperatorRector;
 use Rector\Config\RectorConfig;
+use Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeFromPropertyTypeRector;
+use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector;
+use RectorLaravel\Rector\Class_\ModelCastsPropertyToCastsMethodRector;
+use RectorLaravel\Rector\Class_\RemoveModelPropertyFromFactoriesRector;
+use RectorLaravel\Rector\ClassMethod\AddGenericReturnTypeToRelationsRector;
+use RectorLaravel\Rector\ClassMethod\ScopeNamedClassMethodToScopeAttributedClassMethodRector;
+use RectorLaravel\Rector\Empty_\EmptyToBlankAndFilledFuncRector;
+use RectorLaravel\Rector\Expr\AppEnvironmentComparisonToParameterRector;
+use RectorLaravel\Rector\FuncCall\RemoveDumpDataDeadCodeRector;
+use RectorLaravel\Rector\FuncCall\RemoveRedundantValueCallsRector;
+use RectorLaravel\Rector\FuncCall\TypeHintTappableCallRector;
+use RectorLaravel\Rector\MethodCall\ChangeQueryWhereDateValueWithCarbonRector;
+use RectorLaravel\Rector\MethodCall\RedirectBackToBackHelperRector;
+use RectorLaravel\Rector\MethodCall\RedirectRouteToToRouteHelperRector;
+use RectorLaravel\Rector\MethodCall\ResponseHelperCallToJsonResponseRector;
+use RectorLaravel\Rector\MethodCall\UnaliasCollectionMethodsRector;
+use RectorLaravel\Rector\MethodCall\UseComponentPropertyWithinCommandsRector;
+use RectorLaravel\Rector\MethodCall\ValidationRuleArrayStringValueToArrayRector;
+use RectorLaravel\Rector\PropertyFetch\OptionalToNullsafeOperatorRector;
+use RectorLaravel\Rector\PropertyFetch\ReplaceFakerInstanceWithHelperRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -19,26 +40,26 @@ return RectorConfig::configure()
     ->withCodingStyleLevel(10)
     ->withImportNames()
     ->withRules([
-        \RectorLaravel\Rector\ClassMethod\AddGenericReturnTypeToRelationsRector::class,
-        \RectorLaravel\Rector\Expr\AppEnvironmentComparisonToParameterRector::class,
-        \RectorLaravel\Rector\MethodCall\ChangeQueryWhereDateValueWithCarbonRector::class,
-        \RectorLaravel\Rector\Empty_\EmptyToBlankAndFilledFuncRector::class,
-        \RectorLaravel\Rector\PropertyFetch\OptionalToNullsafeOperatorRector::class,
-        \RectorLaravel\Rector\MethodCall\RedirectBackToBackHelperRector::class,
-        \RectorLaravel\Rector\FuncCall\RemoveDumpDataDeadCodeRector::class,
-        \RectorLaravel\Rector\Class_\RemoveModelPropertyFromFactoriesRector::class,
-        \RectorLaravel\Rector\FuncCall\RemoveRedundantValueCallsRector::class,
-        \RectorLaravel\Rector\PropertyFetch\ReplaceFakerInstanceWithHelperRector::class,
-        \RectorLaravel\Rector\MethodCall\ResponseHelperCallToJsonResponseRector::class,
-        \RectorLaravel\Rector\ClassMethod\ScopeNamedClassMethodToScopeAttributedClassMethodRector::class,
-        \RectorLaravel\Rector\FuncCall\TypeHintTappableCallRector::class,
-        \RectorLaravel\Rector\MethodCall\UnaliasCollectionMethodsRector::class,
-        \RectorLaravel\Rector\MethodCall\UseComponentPropertyWithinCommandsRector::class,
-        \RectorLaravel\Rector\MethodCall\ValidationRuleArrayStringValueToArrayRector::class,
-        \RectorLaravel\Rector\MethodCall\RedirectRouteToToRouteHelperRector::class,
-        \RectorLaravel\Rector\Class_\ModelCastsPropertyToCastsMethodRector::class,
+        AddGenericReturnTypeToRelationsRector::class,
+        AppEnvironmentComparisonToParameterRector::class,
+        ChangeQueryWhereDateValueWithCarbonRector::class,
+        EmptyToBlankAndFilledFuncRector::class,
+        OptionalToNullsafeOperatorRector::class,
+        RedirectBackToBackHelperRector::class,
+        RemoveDumpDataDeadCodeRector::class,
+        RemoveModelPropertyFromFactoriesRector::class,
+        RemoveRedundantValueCallsRector::class,
+        ReplaceFakerInstanceWithHelperRector::class,
+        ResponseHelperCallToJsonResponseRector::class,
+        ScopeNamedClassMethodToScopeAttributedClassMethodRector::class,
+        TypeHintTappableCallRector::class,
+        UnaliasCollectionMethodsRector::class,
+        UseComponentPropertyWithinCommandsRector::class,
+        ValidationRuleArrayStringValueToArrayRector::class,
+        RedirectRouteToToRouteHelperRector::class,
+        ModelCastsPropertyToCastsMethodRector::class,
 
-        \Rector\TypeDeclaration\Rector\Property\TypedPropertyFromAssignsRector::class,
-        \Rector\CodeQuality\Rector\NullsafeMethodCall\CleanupUnneededNullsafeOperatorRector::class,
-        \Rector\TypeDeclaration\Rector\ClassMethod\AddParamTypeFromPropertyTypeRector::class,
+        TypedPropertyFromAssignsRector::class,
+        CleanupUnneededNullsafeOperatorRector::class,
+        AddParamTypeFromPropertyTypeRector::class,
     ]);
