@@ -2,6 +2,7 @@
 
 namespace Marjose123\FilamentWebhookServer\Http\Controllers;
 
+use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller as BaseController;
@@ -19,12 +20,15 @@ class WebhookController extends BaseController
             'url' => ['required', 'string'],
             'method' => ['required', 'string', 'in:get,post'],
             'model' => ['required', 'string'],
-            'header' => ['sometimes', 'required', 'string'],
+            'header' => $this->headerRules(),
+            'header.*' => ['string', 'regex:/^[\x20\x09\x21-\x7E\x80-\xFF]*$/D'],
             'data_option' => ['required', 'string', 'in:all,summary,custom'],
             'verifySsl' => ['required', 'boolean'],
             'events' => ['required', 'array'],
             'events.*' => ['required', 'string', 'min:1', 'in:created,updated,deleted,restored,forceDeleted'],
         ]);
+        $validated['header'] ??= [];
+        $validated['header'] = $validated['header'] === [] ? [] : (object) $validated['header'];
 
         try {
             $webhook = FilamentWebhookServer::create($validated);
@@ -63,12 +67,17 @@ class WebhookController extends BaseController
             'url' => ['sometimes', 'required', 'string'],
             'method' => ['sometimes', 'required', 'string', 'in:get,post'],
             'model' => ['sometimes', 'required', 'string'],
-            'header' => ['sometimes', 'required', 'string'],
+            'header' => $this->headerRules(),
+            'header.*' => ['string', 'regex:/^[\x20\x09\x21-\x7E\x80-\xFF]*$/D'],
             'data_option' => ['sometimes', 'required', 'string', 'in:all,summary,custom'],
             'verifySsl' => ['sometimes', 'required', 'boolean'],
             'events' => ['sometimes', 'required', 'array'],
             'events.*' => ['sometimes', 'required', 'string', 'min:1', 'in:created,updated,deleted,restored,forceDeleted'],
         ]);
+        if (array_key_exists('header', $validated)) {
+            $validated['header'] ??= [];
+            $validated['header'] = $validated['header'] === [] ? [] : (object) $validated['header'];
+        }
 
         try {
             $webhook = FilamentWebhookServer::findOrFail($id);
@@ -98,5 +107,27 @@ class WebhookController extends BaseController
                 ],
             ], ResponseAlias::HTTP_INTERNAL_SERVER_ERROR);
         }
+    }
+
+    private function headerRules(): array
+    {
+        return [
+            'sometimes',
+            'nullable',
+            'array',
+            function (string $attribute, mixed $value, Closure $fail): void {
+                if (! is_array($value)) {
+                    return;
+                }
+
+                foreach (array_keys($value) as $name) {
+                    if (! preg_match('/^[a-zA-Z0-9\'`#$%&*+.^_|~!-]+$/D', (string) $name)) {
+                        $fail("The {$attribute} field must contain valid HTTP header names.");
+
+                        return;
+                    }
+                }
+            },
+        ];
     }
 }

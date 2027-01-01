@@ -57,6 +57,8 @@ public function panel(Panel $panel): Panel
 
 When API routes are enabled, every API request requires the `manage-webhooks` Gate ability in addition to Sanctum authentication. Define that ability in your application using its admin or permission checks; if it is not defined, requests are denied.
 
+Webhook deliveries are queued after the model transaction commits. Configure an asynchronous Laravel queue connection and run a queue worker to send them in the background; the `sync` connection executes deliveries inline after commit.
+
 ```php
 use App\Models\User;
 use Illuminate\Support\Facades\Gate;

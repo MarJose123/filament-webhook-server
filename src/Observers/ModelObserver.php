@@ -77,4 +77,16 @@ class ModelObserver
          */
         (new HookJobProcess($search, $model, 'restored', $module))->send();
     }
+
+    public function forceDeleted(Model $model): void
+    {
+        $module = ucfirst((new RC($model))->getShortName());
+        $search = FilamentWebhookServer::query()->whereJsonContains('events', ['forceDeleted'])
+            ->where(function (Builder $query) use ($module, $model): void {
+                $query->where('model', '=', $module);
+                $query->orWhere('model', '=', class_basename($model));
+            })->get();
+
+        (new HookJobProcess($search, $model, 'forceDeleted', $module))->send();
+    }
 }
