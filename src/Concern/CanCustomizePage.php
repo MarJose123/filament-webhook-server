@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Marjose123\FilamentWebhookServer\Concern;
 
 use Marjose123\FilamentWebhookServer\Pages\WebhookHistory;

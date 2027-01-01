@@ -35,6 +35,11 @@ class Webhooks extends Page implements HasSchemas, HasTable
 
     protected string $view = 'filament-webhook-server::pages.webhooks';
 
+    public static function canAccess(): bool
+    {
+        return WebhookPlugin::get()->canAccessPages();
+    }
+
     /**
      * @var array<string, mixed> | null
      */
@@ -141,7 +146,8 @@ class Webhooks extends Page implements HasSchemas, HasTable
                         ->rule([
                             'required',
                             'url:http,https',
-                        ]),
+                        ])
+                        ->required(),
                     Radio::make('method')
                         ->options([
                             'post' => 'Post',
@@ -213,7 +219,7 @@ class Webhooks extends Page implements HasSchemas, HasTable
             [
                 TextInput::make('name')->minLength(2)->maxLength(255)->required(),
                 Textarea::make('description')->required(),
-                TextInput::make('url')->label('Url to Notify')->url()->required(),
+                TextInput::make('url')->label('Url to Notify')->rule(['required', 'url:http,https']),
                 Select::make('method')
                     ->options([
                         'post' => 'Post',

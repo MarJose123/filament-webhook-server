@@ -1,11 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Marjose123\FilamentWebhookServer;
 
 use Exception;
 use Filament\Contracts\Plugin;
 use Filament\Panel;
+use Marjose123\FilamentWebhookServer\Concern\CanAuthorizePages;
 use Marjose123\FilamentWebhookServer\Concern\CanCustomizePage;
+use Marjose123\FilamentWebhookServer\Concern\HasApiRouteAuthorization;
 use Marjose123\FilamentWebhookServer\Concern\HasLogs;
 use Marjose123\FilamentWebhookServer\Concern\HasModels;
 use Marjose123\FilamentWebhookServer\Concern\HasNavigation;
@@ -16,7 +20,9 @@ use Marjose123\FilamentWebhookServer\Observers\ModelObserver;
 
 class WebhookPlugin implements Plugin
 {
+    use CanAuthorizePages;
     use CanCustomizePage;
+    use HasApiRouteAuthorization;
     use HasLogs;
     use HasModels;
     use HasNavigation;

@@ -15,6 +15,11 @@ class WebhookHistory extends Page implements HasTable
 {
     use InteractsWithTable;
 
+    public static function canAccess(): bool
+    {
+        return WebhookPlugin::get()->canAccessPages();
+    }
+
     public static function getCluster(): ?string
     {
         return filament()->isServing() && WebhookPlugin::get()->getCluster();
@@ -38,12 +43,12 @@ class WebhookHistory extends Page implements HasTable
         if (filament()->isServing() && WebhookPlugin::get()->canKeepLogs()) {
             if (request()->has('client_id') && filled(request('client_id'))) {
                 $this->webhookClient_Id = request('client_id');
-            } else {
-                redirect()->intended(Webhooks::getUrl());
+
+                return;
             }
-        } else {
-            redirect()->intended(Webhooks::getUrl());
         }
+
+        $this->redirect(Webhooks::getUrl());
     }
 
     protected function getTableQuery(): Builder
