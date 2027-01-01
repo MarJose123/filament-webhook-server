@@ -2,6 +2,14 @@
 
 All notable changes to `filament-webhook-server` will be documented in this file.
 
+## 3.3.1 - 2027-01-01
+
+### What's Changed
+
+* Queue webhook deliveries after commit and harden delivery handling by @MarJose123 in https://github.com/MarJose123/filament-webhook-server/pull/66
+
+**Full Changelog**: https://github.com/MarJose123/filament-webhook-server/compare/3.3...3.3.1
+
 ## 3.3 - 2027-01-01
 
 ### Action Required:
