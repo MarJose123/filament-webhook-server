@@ -55,6 +55,14 @@ public function panel(Panel $panel): Panel
 > 1. All the models will automatically be part of the webhook as an option during creation.
 > 2. This package will automatically register the `Webhook-Server`. You'll be able to see it when you visit your Filament admin panel.
 
+When API routes are enabled, every API request requires the `manage-webhooks` Gate ability in addition to Sanctum authentication. Define that ability in your application using its admin or permission checks; if it is not defined, requests are denied.
+
+```php
+use App\Models\User;
+use Illuminate\Support\Facades\Gate;
+
+Gate::define('manage-webhooks', fn (User $user): bool => $user->isAdmin());
+```
 
 ## Webhook payload Structure
 ```json

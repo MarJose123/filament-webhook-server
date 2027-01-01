@@ -58,7 +58,7 @@ class Webhooks extends Page implements HasSchemas, HasTable
 
     public static function getNavigationGroup(): ?string
     {
-        return filament()->isServing() && WebhookPlugin::get()->getNavigationGroup() ? WebhookPlugin::get()->getNavigationGroup() :  __('filament-webhook-server::default.pages.navigation.group');
+        return filament()->isServing() && WebhookPlugin::get()->getNavigationGroup() ? WebhookPlugin::get()->getNavigationGroup() : __('filament-webhook-server::default.pages.navigation.group');
     }
 
     public static function getNavigationSort(): ?int
@@ -104,7 +104,7 @@ class Webhooks extends Page implements HasSchemas, HasTable
 
         $this->form->getState();
 
-        $headers = collect($this->data['header'])->mapWithKeys(fn ($item) => [$item['key'] => $item['value']])->toArray();
+        $headers = collect($this->data['header'])->mapWithKeys(fn ($item): array => [$item['key'] => $item['value']])->toArray();
 
         FilamentWebhookServer::create([
             'name' => $this->data['name'],
@@ -160,7 +160,7 @@ class Webhooks extends Page implements HasSchemas, HasTable
 
                                 return $models
                                     ->unique()
-                                    ->mapWithKeys(fn ($modelClass) => [
+                                    ->mapWithKeys(fn ($modelClass): array => [
                                         class_basename($modelClass) => $modelClass,
                                     ])
                                     ->toArray();

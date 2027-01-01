@@ -24,6 +24,7 @@ class TestCase extends Orchestra
         return [
             LivewireServiceProvider::class,
             FilamentServiceProvider::class,
+            TestPanelProvider::class,
             FilamentWebhookServerServiceProvider::class,
         ];
     }
@@ -31,6 +32,8 @@ class TestCase extends Orchestra
     public function getEnvironmentSetUp($app)
     {
         config()->set('database.default', 'testing');
+        config()->set('app.key', 'base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=');
+        config()->set('auth.guards.sanctum', config('auth.guards.web'));
 
         /*
         $migration = include __DIR__.'/../database/migrations/create_filament-webhook-server_table.php.stub';
