@@ -2,12 +2,25 @@
 
 All notable changes to `filament-webhook-server` will be documented in this file.
 
+## 3.3 - 2027-01-01
+
+### Action Required:
+
+* API routes now require the `manage-webhooks` Gate ability in addition to Sanctum authentication. Existing API clients will be denied access until the host application defines this ability. See the README for an example.
+
+### What's Changed
+
+* chore(deps): bump actions/checkout from 6 to 7 by @dependabot\[bot\] in https://github.com/MarJose123/filament-webhook-server/pull/64
+* Secure webhook API authorization and response handling by @MarJose123 in https://github.com/MarJose123/filament-webhook-server/pull/65
+
+**Full Changelog**: https://github.com/MarJose123/filament-webhook-server/compare/3.2...3.3
+
 ## 3.2 - 2026-05-22
 
 ### What's Changed
 
-* chore(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot[bot] in https://github.com/MarJose123/filament-webhook-server/pull/60
-* chore(deps): bump actions/dependency-review-action from 4 to 5 by @dependabot[bot] in https://github.com/MarJose123/filament-webhook-server/pull/61
+* chore(deps): bump dependabot/fetch-metadata from 2.5.0 to 3.1.0 by @dependabot\[bot\] in https://github.com/MarJose123/filament-webhook-server/pull/60
+* chore(deps): bump actions/dependency-review-action from 4 to 5 by @dependabot\[bot\] in https://github.com/MarJose123/filament-webhook-server/pull/61
 * Change to use exceptValues for model exclusion by @marcogermani87 in https://github.com/MarJose123/filament-webhook-server/pull/62
 * Added IT translation by @marcogermani87 in https://github.com/MarJose123/filament-webhook-server/pull/63
 
@@ -21,9 +34,9 @@ All notable changes to `filament-webhook-server` will be documented in this file
 
 ### What's Changed
 
-* chore(deps): bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot[bot] in https://github.com/MarJose123/filament-webhook-server/pull/56
-* chore(deps): bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot[bot] in https://github.com/MarJose123/filament-webhook-server/pull/54
-* chore(deps): bump actions/checkout from 5 to 6 by @dependabot[bot] in https://github.com/MarJose123/filament-webhook-server/pull/55
+* chore(deps): bump dependabot/fetch-metadata from 2.4.0 to 2.5.0 by @dependabot\[bot\] in https://github.com/MarJose123/filament-webhook-server/pull/56
+* chore(deps): bump stefanzweifel/git-auto-commit-action from 6 to 7 by @dependabot\[bot\] in https://github.com/MarJose123/filament-webhook-server/pull/54
+* chore(deps): bump actions/checkout from 5 to 6 by @dependabot\[bot\] in https://github.com/MarJose123/filament-webhook-server/pull/55
 * feat(composer): Update Filament dependency and author name by @MarJose123 in https://github.com/MarJose123/filament-webhook-server/pull/58
 
 **Full Changelog**: https://github.com/MarJose123/filament-webhook-server/compare/3.0.2...3.1
