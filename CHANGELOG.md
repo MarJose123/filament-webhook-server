@@ -2,6 +2,14 @@
 
 All notable changes to `filament-webhook-server` will be documented in this file.
 
+## 3.4 - 2027-01-01
+
+### What's Changed
+
+* Harden webhook access and history management by @MarJose123 in https://github.com/MarJose123/filament-webhook-server/pull/67
+
+**Full Changelog**: https://github.com/MarJose123/filament-webhook-server/compare/3.3.1...3.4
+
 ## 3.3.1 - 2027-01-01
 
 ### What's Changed
