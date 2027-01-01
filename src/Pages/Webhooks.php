@@ -13,7 +13,6 @@ use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
-use Filament\Schemas\Components\Component;
 use Filament\Schemas\Components\EmbeddedTable;
 use Filament\Schemas\Components\Grid;
 use Filament\Schemas\Contracts\HasSchemas;
@@ -70,7 +69,7 @@ class Webhooks extends Page implements HasSchemas, HasTable
     {
         $this->form->fill([
             'method' => 'post',
-            'verifySsl' => false,
+            'verifySsl' => true,
             'data_option' => 'summary',
         ]);
     }
